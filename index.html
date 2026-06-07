@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Линейная алгебра — вопросы 57–92</title>
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f7f7f5;--bg3:#eeebe6;
+  --text:#1a1a1a;--text2:#555;--text3:#999;
+  --blue:#1a6fc4;--blue-bg:#e8f0fb;--blue-border:#378ADD;
+  --green:#2a7a3b;--green-bg:#e8f5ec;--green-border:#4caf65;
+  --amber:#8a5c00;--amber-bg:#fdf3dc;--amber-border:#d4a017;
+  --purple:#5c3db0;--purple-bg:#f0ecfd;--purple-border:#9b87d9;
+  --red:#b03030;--red-bg:#fdeaea;--red-border:#d45555;
+  --teal:#1a7a7a;--teal-bg:#e6f5f5;--teal-border:#2aabab;
+  --border:#e0ddd8;--radius:10px;--radius-sm:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg2);color:var(--text);font-size:15px;line-height:1.75}
+header{background:var(--bg);border-bottom:1px solid var(--border);padding:16px 24px;position:sticky;top:0;z-index:100}
+header h1{font-size:17px;font-weight:600}
+header p{font-size:12px;color:var(--text3);margin-top:2px}
+.tabs{display:flex;gap:0;background:var(--bg);border-bottom:1px solid var(--border);padding:0 24px}
+.tab-btn{padding:12px 20px;border:none;border-bottom:3px solid transparent;background:transparent;color:var(--text2);cursor:pointer;font-size:13px;font-weight:500;transition:all .15s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.container{max-width:860px;margin:0 auto;padding:24px 24px 80px}
+.block-hero{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin-bottom:22px;display:flex;gap:18px;align-items:flex-start}
+.block-icon{font-size:38px;line-height:1;flex-shrink:0}
+.block-hero h2{font-size:18px;font-weight:600;margin-bottom:4px}
+.block-hero p{font-size:13px;color:var(--text2);line-height:1.5}
+.q-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
+.q-head{display:flex;align-items:center;gap:12px;padding:13px 18px;cursor:pointer;user-select:none;transition:background .12s}
+.q-head:hover{background:var(--bg2)}
+.q-num{min-width:34px;height:34px;border-radius:50%;background:var(--blue-bg);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.q-title-text{font-size:14.5px;font-weight:500;flex:1}
+.tags{display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:10px}
+.tag-def{background:var(--blue-bg);color:var(--blue)}
+.tag-thm{background:var(--green-bg);color:var(--green)}
+.tag-ex{background:var(--amber-bg);color:var(--amber)}
+.tag-proof{background:var(--bg3);color:var(--text2)}
+.tag-formula{background:var(--purple-bg);color:var(--purple)}
+.tag-geom{background:var(--teal-bg);color:var(--teal)}
+.chevron{font-size:20px;color:var(--text3);transition:transform .2s;flex-shrink:0}
+.chevron.open{transform:rotate(90deg)}
+.q-body{display:none;padding:20px 22px;border-top:1px solid var(--border);font-size:14.5px;line-height:1.8}
+.q-body.open{display:block}
+.def,.thm,.ex,.proof,.formula,.warn,.geom{border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 16px;margin:10px 0;font-size:14px}
+.def  {background:var(--blue-bg);  border-left:3px solid var(--blue-border)}
+.thm  {background:var(--green-bg); border-left:3px solid var(--green-border)}
+.ex   {background:var(--amber-bg); border-left:3px solid var(--amber-border)}
+.proof{background:var(--bg3);      border-left:3px solid #aaa}
+.formula{background:var(--purple-bg);border-left:3px solid var(--purple-border);font-family:'Georgia',serif}
+.warn {background:var(--red-bg);   border-left:3px solid var(--red-border)}
+.geom {background:var(--teal-bg);  border-left:3px solid var(--teal-border)}
+.lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.lbl-def{color:var(--blue)}.lbl-thm{color:var(--green)}.lbl-ex{color:var(--amber)}
+.lbl-proof{color:var(--text2)}.lbl-formula{color:var(--purple)}.lbl-warn{color:var(--red)}.lbl-geom{color:var(--teal)}
+h4{font-size:14px;font-weight:600;margin:14px 0 5px}
+p{margin-bottom:7px}
+ul,ol{padding-left:20px;margin-bottom:7px}
+li{margin-bottom:3px}
+code{font-family:'Menlo','Courier New',monospace;font-size:13px;background:var(--bg3);padding:1px 5px;border-radius:4px}
+.big{text-align:center;font-family:'Georgia',serif;font-size:17px;padding:12px 16px;background:var(--purple-bg);border-radius:var(--radius-sm);margin:10px 0}
+svg{display:block;margin:12px auto;max-width:100%}
+table.mat{border-collapse:collapse;margin:8px auto;font-family:'Menlo',monospace;font-size:13px}
+table.mat td{padding:4px 10px;text-align:center;border:1px solid var(--border)}
+table.mat td.d{color:var(--blue);font-weight:700}
+table.mat td.z{color:var(--text3)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:600px){.two-col,.three-col{grid-template-columns:1fr}}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:6px 6px 6px 38px;position:relative;margin-bottom:6px;background:var(--bg2);border-radius:var(--radius-sm)}
+.steps li::before{content:counter(s);position:absolute;left:8px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📐 Линейная алгебра — вопросы 57–92</h1>
+  <p>2-й семестр · Аффинная геометрия и Кривые/поверхности 2-го порядка</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="show('b57')">57–76: Аффинная геометрия</button>
+  <button class="tab-btn" onclick="show('b77')">77–92: Кривые и поверхности</button>
+</div>
+
+<div class="container">
+
+<!-- ========== BLOCK 57-76 ========== -->
+<div id="b57">
+<div class="block-hero">
+  <div class="block-icon">📐</div>
+  <div>
+    <h2>Вопросы 57–76: Аффинная геометрия</h2>
+    <p>Аффинные многообразия, векторное и смешанное произведение, уравнения прямых и плоскостей, расстояния и углы</p>
+  </div>
+</div>
+
+<!-- Q57 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('57')"><div class="q-num">57</div><div class="q-title-text">Линейное аффинное многообразие</div><div class="tags"><span class="tag tag-def">определение</span><span class="tag tag-geom">геометрия</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch57">›</span></div>
+<div class="q-body" id="bd57">
+<div class="def"><div class="lbl lbl-def">Определение</div>
+<b>Линейное аффинное многообразие</b> — множество вида:<br><br>
+<span class="big">M = a + L = {a + x : x ∈ L}</span><br><br>
+где a ∈ V — фиксированная точка (вектор сдвига), L — линейное подпространство V.<br>
+Размерность M = dim(L).</div>
+
+<svg width="380" height="170" viewBox="0 0 380 170">
+  <line x1="20" y1="140" x2="200" y2="50" stroke="#ccc" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="202" y="48" font-size="11" fill="#aaa">L (через O)</text>
+  <line x1="100" y1="158" x2="280" y2="68" stroke="#1a6fc4" stroke-width="2.5"/>
+  <text x="282" y="66" font-size="13" fill="#1a6fc4" font-weight="600">M = a + L</text>
+  <circle cx="50" cy="125" r="3" fill="#888"/>
+  <text x="40" y="140" font-size="11" fill="#888">O</text>
+  <line x1="50" y1="125" x2="143" y2="125" stroke="#e07020" stroke-width="1.5"/>
+  <circle cx="143" cy="125" r="4" fill="#e07020"/>
+  <text x="147" y="122" font-size="11" fill="#e07020">a</text>
+  <line x1="143" y1="125" x2="185" y2="104" stroke="#5c3db0" stroke-width="1.5"/>
+  <polygon points="185,104 177,107 180,115" fill="#5c3db0"/>
+  <text x="188" y="102" font-size="11" fill="#5c3db0">d (напр.)</text>
+  <line x1="50" y1="125" x2="143" y2="125" stroke="#e07020" stroke-width="1" stroke-dasharray="3,3"/>
+</svg>
+
+<p><b>Простыми словами:</b> берём подпространство L (проходящее через начало координат) и сдвигаем его на вектор a. Получаем «параллельную копию» подпространства.</p>
+
+<div class="ex"><div class="lbl lbl-ex">Примеры в ℝ²</div>
+• <b>Точка:</b> dim=0, L={0}, M={a} — просто одна точка<br>
+• <b>Прямая:</b> dim=1, L=span{d}, M={a+td : t∈ℝ}<br>
+• <b>Вся плоскость:</b> dim=2, L=ℝ², M=ℝ²</div>
+
+<div class="ex"><div class="lbl lbl-ex">Примеры в ℝ³</div>
+• <b>Прямая:</b> dim=1, M={a+td}<br>
+• <b>Плоскость:</b> dim=2, M={a+sd+te : s,t∈ℝ}<br>
+• <b>Гиперплоскость:</b> dim=n−1 — подпространство коразмерности 1</div>
+
+<div class="def"><div class="lbl lbl-def">Параллельность</div>
+M₁=a₁+L₁ и M₂=a₂+L₂ <b>параллельны</b>, если L₁⊆L₂ или L₂⊆L₁.<br>
+<b>Совпадают</b>, если дополнительно (a₂−a₁)∈L₁.</div>
+</div></div>
+
+<!-- Q58-59 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('5859')"><div class="q-num">58–59</div><div class="q-title-text">Свойства аффинных многообразий. Пересечение и сумма. Расстояние в евклидовом пространстве</div><div class="tags"><span class="tag tag-thm">теорема</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch5859">›</span></div>
+<div class="q-body" id="bd5859">
+<div class="thm"><div class="lbl lbl-thm">Пересечение</div>
+Пересечение двух аффинных многообразий M₁=a₁+L₁ и M₂=a₂+L₂ либо <b>пусто</b>, либо является аффинным многообразием:<br><br>
+M₁ ∩ M₂ = a + (L₁ ∩ L₂)<br><br>
+где a — любая точка пересечения (если оно непусто).</div>
+
+<div class="thm"><div class="lbl lbl-thm">Сумма (линейная оболочка)</div>
+Наименьшее аффинное многообразие, содержащее M₁ ∪ M₂:<br><br>
+M₁ + M₂ = a₁ + (L₁ + L₂ + span{a₂−a₁})<br><br>
+Если M₁ ∩ M₂ ≠ ∅, то dim(M₁+M₂) = dim M₁ + dim M₂ − dim(M₁∩M₂).</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — пересечение двух прямых в ℝ²</div>
+M₁: (x,y) = (1,0)+t(1,1) и M₂: (x,y) = (0,1)+s(1,−1)<br><br>
+Условие совпадения: (1+t, t) = (s, 1−s)<br>
+Из второй компоненты: t = 1−s<br>
+Из первой: 1+t = s → 1+(1−s) = s → 2−s = s → s=1, t=0<br><br>
+Точка пересечения: (1, 0) ✓</div>
+
+<div class="thm"><div class="lbl lbl-thm">Расстояние от точки до аффинного многообразия</div>
+В евклидовом пространстве расстояние от точки p до M = a+L:<br><br>
+<span class="big">dist(p, M) = |(p−a) − proj_L(p−a)|</span><br><br>
+Это длина ортогональной проекции вектора (p−a) на дополнение L⊥.</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — расстояние от точки до прямой в ℝ²</div>
+Прямая M: (1,0)+t(1,1), точка p=(0,2)<br>
+p−a = (−1,2), d=(1,1)/√2<br>
+proj_L(p−a) = ⟨(−1,2),(1,1)⟩/(|(1,1)|²) · (1,1) = 1/2·(1,1)<br>
+Перпендикулярная составляющая: (−1,2)−(1/2,1/2) = (−3/2, 3/2)<br>
+dist = |(−3/2, 3/2)| = (3/2)√2 = 3/√2 = 3√2/2</div>
+</div></div>
+
+<!-- Q60 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('60')"><div class="q-num">60</div><div class="q-title-text">Теорема о делении отрезка в данном отношении</div><div class="tags"><span class="tag tag-thm">теорема</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch60">›</span></div>
+<div class="q-body" id="bd60">
+<div class="thm"><div class="lbl lbl-thm">Теорема</div>
+Точка C делит отрезок AB в отношении λ:μ (то есть AC:CB = λ:μ) тогда и только тогда, когда:<br><br>
+<span class="big">OC = (μ·OA + λ·OB) / (λ+μ)</span><br><br>
+где O — произвольная точка отсчёта (результат не зависит от выбора O).</div>
+
+<svg width="360" height="90" viewBox="0 0 360 90">
+  <line x1="40" y1="45" x2="320" y2="45" stroke="#ccc" stroke-width="1.5"/>
+  <circle cx="40" cy="45" r="5" fill="#1a6fc4"/>
+  <text x="33" y="65" font-size="13" fill="#1a6fc4" font-weight="500">A</text>
+  <circle cx="320" cy="45" r="5" fill="#1a6fc4"/>
+  <text x="313" y="65" font-size="13" fill="#1a6fc4" font-weight="500">B</text>
+  <circle cx="150" cy="45" r="5" fill="#e07020"/>
+  <text x="143" y="65" font-size="13" fill="#e07020" font-weight="500">C</text>
+  <line x1="40" y1="35" x2="150" y2="35" stroke="#e07020" stroke-width="2"/>
+  <line x1="150" y1="35" x2="320" y2="35" stroke="#5c3db0" stroke-width="2"/>
+  <text x="85" y="26" font-size="12" fill="#e07020">λ</text>
+  <text x="225" y="26" font-size="12" fill="#5c3db0">μ</text>
+</svg>
+
+<div class="ex"><div class="lbl lbl-ex">Частные случаи</div>
+<b>Середина отрезка (λ=μ=1):</b><br>
+OC = (OA + OB)/2<br><br>
+<b>Деление в отношении 1:2 (ближе к A):</b><br>
+OC = (2·OA + 1·OB)/3<br><br>
+<b>Центроид (центр тяжести) треугольника ABC:</b><br>
+G = (A + B + C)/3 — пересечение медиан</div>
+
+<div class="ex"><div class="lbl lbl-ex">Числовой пример</div>
+A=(1,0), B=(5,4). Точка C делит AB в отношении 1:3 (от A).<br>
+C = (3·A + 1·B)/(1+3) = (3(1,0)+1(5,4))/4 = (3+5, 0+4)/4 = (8,4)/4 = <b>(2,1)</b><br><br>
+Проверка: AC=(1,1), CB=(3,3). Отношение 1:3 ✓</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — внешнее деление (λ:μ с разными знаками)</div>
+C делит AB внешне в отношении 2:1 (λ=2, μ=−1):<br>
+OC = (−1·A + 2·B)/(2+(−1)) = (−A+2B)/1 = 2B−A<br><br>
+Для A=(0,0), B=(3,0): C = 2(3,0)−(0,0) = (6,0) — лежит вне отрезка ✓</div>
+</div></div>
+
+<!-- Q61 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('61')"><div class="q-num">61</div><div class="q-title-text">Ориентация базисов</div><div class="tags"><span class="tag tag-def">определение</span><span class="tag tag-geom">геометрия</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch61">›</span></div>
+<div class="q-body" id="bd61">
+<div class="def"><div class="lbl lbl-def">Определение</div>
+Два упорядоченных базиса (e₁,...,eₙ) и (f₁,...,fₙ) пространства ℝⁿ имеют <b>одинаковую ориентацию</b>, если матрица перехода C (столбцы — координаты fᵢ в базисе eᵢ) имеет det(C) &gt; 0.<br><br>
+При det(C) &lt; 0 — ориентации <b>противоположные</b>.</div>
+
+<div class="geom"><div class="lbl lbl-geom">Правило правой руки в ℝ³</div>
+Стандартный базис (e₁,e₂,e₃) = ((1,0,0),(0,1,0),(0,0,1)) — <b>правый</b> (положительная ориентация).<br><br>
+Правило: вытяни пальцы правой руки вдоль e₁, согни к e₂ — большой палец укажет на e₃.<br><br>
+Левый базис: (e₂,e₁,e₃) — поменяли два вектора, det матрицы перехода = −1.</div>
+
+<div class="ex"><div class="lbl lbl-ex">Примеры</div>
+• Перестановка двух векторов базиса: det = −1 → меняет ориентацию<br>
+• Умножение одного вектора на −1: det = −1 → меняет ориентацию<br>
+• Умножение двух векторов на −1: det = (−1)² = 1 → сохраняет ориентацию<br>
+• Любое чётное число перестановок → ориентация не меняется</div>
+
+<div class="def"><div class="lbl lbl-def">Классы ориентации</div>
+В ℝⁿ ровно <b>два класса ориентации</b>. Все базисы одного класса — правые, другого — левые.<br>
+Выбор «правильной» ориентации — соглашение (но стандартная — правая).</div>
+</div></div>
+
+<!-- Q62 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('62')"><div class="q-num">62</div><div class="q-title-text">Векторное произведение</div><div class="tags"><span class="tag tag-def">определение</span><span class="tag tag-formula">формула</span><span class="tag tag-thm">теорема</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch62">›</span></div>
+<div class="q-body" id="bd62">
+<div class="def"><div class="lbl lbl-def">Определение (только в ℝ³)</div>
+<b>Векторное произведение</b> a×b — вектор, такой что:<br>
+• Перпендикулярен обоим: (a×b) ⊥ a, (a×b) ⊥ b<br>
+• Длина: |a×b| = |a|·|b|·sin θ = площадь параллелограмма на a,b<br>
+• Направление: по правилу правой руки (от a к b кратчайшим путём)</div>
+
+<div class="formula"><div class="lbl lbl-formula">Вычисление через определитель 3×3</div>
+a×b = det
+<table class="mat" style="display:inline-table;vertical-align:middle;margin:0 6px"><tr><td><b>i</b></td><td><b>j</b></td><td><b>k</b></td></tr><tr><td>a₁</td><td>a₂</td><td>a₃</td></tr><tr><td>b₁</td><td>b₂</td><td>b₃</td></tr></table>
+= (a₂b₃−a₃b₂) <b>i</b> − (a₁b₃−a₃b₁) <b>j</b> + (a₁b₂−a₂b₁) <b>k</b></div>
+
+<div class="thm"><div class="lbl lbl-thm">Свойства</div>
+1. <b>Антикоммутативность:</b> b×a = −(a×b)<br>
+2. <b>Линейность по каждому аргументу</b><br>
+3. a×a = 0 (для любого a)<br>
+4. a×b = 0 ⟺ a и b коллинеарны (параллельны)<br>
+5. |a×b|² = |a|²|b|² − ⟨a,b⟩² (формула Лагранжа)</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример вычисления</div>
+a=(1,2,3), b=(4,5,6)<br><br>
+a×b = (2·6−3·5, 3·4−1·6, 1·5−2·4) = (12−15, 12−6, 5−8) = <b>(−3, 6, −3)</b><br><br>
+Проверка перпендикулярности:<br>
+a·(a×b) = 1·(−3)+2·6+3·(−3) = −3+12−9 = 0 ✓<br>
+b·(a×b) = 4·(−3)+5·6+6·(−3) = −12+30−18 = 0 ✓</div>
+
+<div class="ex"><div class="lbl lbl-ex">Применения</div>
+• Площадь треугольника ABC = ½|AB×AC|<br>
+• Нормаль к плоскости через три точки: n = AB×AC<br>
+• Момент силы в механике: M = r×F</div>
+</div></div>
+
+<!-- Q63 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('63')"><div class="q-num">63</div><div class="q-title-text">Смешанное произведение</div><div class="tags"><span class="tag tag-def">определение</span><span class="tag tag-formula">формула</span><span class="tag tag-geom">геометрия</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch63">›</span></div>
+<div class="q-body" id="bd63">
+<div class="def"><div class="lbl lbl-def">Определение</div>
+<b>Смешанное произведение</b> трёх векторов: (a, b, c) = a · (b×c)</div>
+
+<div class="formula"><div class="lbl lbl-formula">Формула — определитель матрицы из трёх векторов-строк</div>
+<span class="big">(a, b, c) = det<table class="mat" style="display:inline-table;vertical-align:middle;margin:0 6px"><tr><td>a₁</td><td>a₂</td><td>a₃</td></tr><tr><td>b₁</td><td>b₂</td><td>b₃</td></tr><tr><td>c₁</td><td>c₂</td><td>c₃</td></tr></table></span></div>
+
+<div class="geom"><div class="lbl lbl-geom">Геометрический смысл</div>
+|(a, b, c)| = объём параллелепипеда, построенного на векторах a, b, c.<br><br>
+(a, b, c) &gt; 0 — тройка (a,b,c) правая<br>
+(a, b, c) &lt; 0 — тройка левая<br>
+(a, b, c) = 0 ⟺ векторы <b>компланарны</b> (лежат в одной плоскости)</div>
+
+<div class="thm"><div class="lbl lbl-thm">Свойства</div>
+• Циклическая симметрия: (a,b,c) = (b,c,a) = (c,a,b)<br>
+• Транспозиция меняет знак: (a,b,c) = −(b,a,c)<br>
+• Билинейность по каждому аргументу</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример 1 — объём параллелепипеда</div>
+a=(1,0,0), b=(0,1,0), c=(0,0,1)<br>
+(a,b,c) = det(E) = 1 → объём = 1 ✓</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример 2 — проверка компланарности</div>
+a=(1,2,3), b=(0,1,1), c=(1,0,1)<br>
+(a,b,c) = det([[1,2,3],[0,1,1],[1,0,1]])<br>
+= 1(1·1−1·0) − 2(0·1−1·1) + 3(0·0−1·1)<br>
+= 1·1 − 2·(−1) + 3·(−1) = 1+2−3 = 0<br>
+→ Векторы <b>компланарны</b>!</div>
+</div></div>
+
+<!-- Q64-65 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('6465')"><div class="q-num">64–65</div><div class="q-title-text">Преобразования аффинной и декартовой системы координат</div><div class="tags"><span class="tag tag-formula">формула</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch6465">›</span></div>
+<div class="q-body" id="bd6465">
+<h4>Аффинная замена координат</h4>
+<div class="formula"><div class="lbl lbl-formula">Общая форма</div>
+Старая система (O, e₁,...,eₙ), новая система (O', f₁,...,fₙ):<br><br>
+<span class="big">x = A·x' + b</span><br><br>
+A — матрица перехода (столбцы — координаты новых базисных векторов fᵢ в старом базисе)<br>
+b — координаты нового начала O' в старой системе</div>
+
+<h4>Декартова замена координат (ортогональная)</h4>
+<div class="formula"><div class="lbl lbl-formula">Частный случай</div>
+<span class="big">x = Q·x' + b</span><br><br>
+Q — ортогональная матрица (поворот/отражение)<br>
+b — вектор переноса начала координат<br><br>
+Расстояния и углы сохраняются!</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — поворот системы координат на 45°</div>
+Q = [[cos45°,−sin45°],[sin45°,cos45°]] = (1/√2)[[1,−1],[1,1]]<br>
+b = (0,0) (начало не сдвигаем)<br><br>
+Точка P=(√2, 0) в старой системе. В новой:<br>
+x' = Q⁻¹(x−b) = Qᵀ·x = (1/√2)[[1,1],[−1,1]]·(√2,0) = (1/√2)(√2, −√2) = (1, −1)<br><br>
+Проверка: |P| = √2, |x'| = √(1+1) = √2 ✓ (расстояние сохраняется)</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — перенос и поворот</div>
+Сдвинуть начало в точку (2,3) и повернуть на 90°:<br>
+Q = [[0,−1],[1,0]], b=(2,3)<br><br>
+Точка P=(3,4) в новой системе:<br>
+x' = Qᵀ(P−b) = [[0,1],[−1,0]]·(1,1) = (1,−1)</div>
+</div></div>
+
+<!-- Q66 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('66')"><div class="q-num">66</div><div class="q-title-text">Уравнения прямой на плоскости</div><div class="tags"><span class="tag tag-formula">формула</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch66">›</span></div>
+<div class="q-body" id="bd66">
+<div class="two-col">
+<div class="formula"><div class="lbl lbl-formula">Параметрическое</div>
+(x,y) = (x₀,y₀) + t·(l,m)<br>
+t ∈ ℝ — параметр<br>
+(x₀,y₀) — точка на прямой<br>
+(l,m) — направляющий вектор</div>
+<div class="formula"><div class="lbl lbl-formula">Каноническое (симметрическое)</div>
+(x−x₀)/l = (y−y₀)/m<br><br>
+(при l,m ≠ 0)</div>
+</div>
+<div class="two-col">
+<div class="formula"><div class="lbl lbl-formula">Общее уравнение</div>
+Ax + By + C = 0<br>
+Нормаль: n=(A,B)<br>
+Направляющий: d=(B,−A)</div>
+<div class="formula"><div class="lbl lbl-formula">Через два отрезка</div>
+x/a + y/b = 1<br>
+a, b — отрезки на осях</div>
+</div>
+<div class="formula"><div class="lbl lbl-formula">Через две точки (x₁,y₁) и (x₂,y₂)</div>
+(x−x₁)/(x₂−x₁) = (y−y₁)/(y₂−y₁)</div>
+
+<div class="ex"><div class="lbl lbl-ex">Все формы для одной прямой</div>
+Прямая через A=(1,2) с направляющим d=(3,1):<br><br>
+• Параметрическое: (x,y) = (1+3t, 2+t)<br>
+• Каноническое: (x−1)/3 = (y−2)/1<br>
+• Общее: 1·(x−1)−3·(y−2)=0 → <b>x−3y+5=0</b><br>
+  (нормаль n=(1,−3), проверка: (1,−3)·(3,1)=3−3=0 ✓)<br>
+• В отрезках: прямая пересекает оси в точках (−5,0) и (0,5/3):<br>
+  x/(−5) + y/(5/3) = 1, то есть −x/5 + 3y/5 = 1</div>
+
+<div class="warn"><div class="lbl lbl-warn">Связь нормали и направляющего вектора</div>
+Нормаль к прямой Ax+By+C=0: n = (A, B)<br>
+Направляющий вектор прямой: d = (B, −A) или (−B, A)<br>
+Проверка: n·d = A·B + B·(−A) = AB−AB = 0 ✓</div>
+</div></div>
+
+<!-- Q67 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('67')"><div class="q-num">67</div><div class="q-title-text">Уравнение плоскости</div><div class="tags"><span class="tag tag-formula">формула</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch67">›</span></div>
+<div class="q-body" id="bd67">
+<div class="two-col">
+<div class="formula"><div class="lbl lbl-formula">Параметрическое</div>
+r = r₀ + s·a + t·b<br>s,t ∈ ℝ<br><br>
+r₀ — точка на плоскости<br>
+a, b — два направляющих вектора (в плоскости)</div>
+<div class="formula"><div class="lbl lbl-formula">Через нормальный вектор</div>
+n·(r−r₀) = 0<br><br>
+n=(A,B,C) — нормаль<br>
+r₀ — любая точка плоскости</div>
+</div>
+<div class="two-col">
+<div class="formula"><div class="lbl lbl-formula">Общее уравнение</div>
+Ax + By + Cz + D = 0<br>
+Нормаль n = (A,B,C)</div>
+<div class="formula"><div class="lbl lbl-formula">В отрезках</div>
+x/a + y/b + z/c = 1<br>
+a,b,c — отрезки на осях</div>
+</div>
+
+<div class="formula"><div class="lbl lbl-formula">Через три точки A, B, C</div>
+Нормаль: n = (B−A)×(C−A)<br>
+Уравнение: n·(r−A) = 0</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — плоскость через три точки</div>
+A=(1,0,0), B=(0,1,0), C=(0,0,1)<br><br>
+AB = (−1,1,0), AC = (−1,0,1)<br>
+n = AB×AC = (1·1−0·0, 0·(−1)−(−1)·1, (−1)·0−1·(−1)) = (1,1,1)<br><br>
+Уравнение: 1·(x−1)+1·(y−0)+1·(z−0)=0 → <b>x+y+z=1</b><br><br>
+Проверка: A=(1,0,0): 1+0+0=1 ✓, B=(0,1,0): 0+1+0=1 ✓, C=(0,0,1): 0+0+1=1 ✓</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — плоскость в отрезках</div>
+Плоскость отсекает отрезки a=3, b=6, c=2 на осях координат:<br>
+x/3 + y/6 + z/2 = 1<br>
+Умножим на 6: 2x + y + 3z = 6<br>
+Нормаль: n=(2,1,3)</div>
+</div></div>
+
+<!-- Q68-70 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('6870')"><div class="q-num">68–70</div><div class="q-title-text">Параметрические и общие уравнения прямой и плоскости. Уравнения в отрезках</div><div class="tags"><span class="tag tag-formula">формула</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch6870">›</span></div>
+<div class="q-body" id="bd6870">
+<h4>Сводная таблица всех форм уравнений</h4>
+<div class="two-col">
+<div class="def"><div class="lbl lbl-def">Прямая в ℝ²</div>
+<b>Параметрическое:</b><br>
+x = x₀+tl, y = y₀+tm<br><br>
+<b>Каноническое:</b><br>
+(x−x₀)/l = (y−y₀)/m<br><br>
+<b>Общее:</b> Ax+By+C=0<br>
+n=(A,B), d=(B,−A)<br><br>
+<b>В отрезках:</b> x/a+y/b=1<br><br>
+<b>С угловым коэффициентом:</b><br>
+y = kx+b, k = tan α = −A/B</div>
+<div class="def"><div class="lbl lbl-def">Плоскость в ℝ³</div>
+<b>Параметрическое:</b><br>
+r = r₀+sa+tb<br><br>
+<b>Нормальное:</b><br>
+n·(r−r₀) = 0<br><br>
+<b>Общее:</b> Ax+By+Cz+D=0<br>
+n=(A,B,C)<br><br>
+<b>В отрезках:</b><br>
+x/a+y/b+z/c=1<br><br>
+<b>Нормированное:</b><br>
+(Ax+By+Cz+D)/|n|=0</div>
+</div>
+
+<div class="ex"><div class="lbl lbl-ex">Перевод из параметрической в общую (прямая)</div>
+(x,y) = (3,0)+t(−3,2)<br><br>
+Из первого: t = (x−3)/(−3)<br>
+Из второго: t = y/2<br>
+Приравниваем: (x−3)/(−3) = y/2<br>
+2(x−3) = −3y → 2x−6 = −3y → <b>2x+3y−6=0</b></div>
+
+<div class="ex"><div class="lbl lbl-ex">Перевод из общей в параметрическую (плоскость)</div>
+Плоскость: 2x−y+z=4<br>
+Нормаль: n=(2,−1,1)<br>
+Точка: возьмём x=2,y=0 → 4+z=4 → z=0. Точка r₀=(2,0,0).<br>
+Направляющие векторы: ⊥ нормали. Например a=(1,2,0): 2·1+(−1)·2+1·0=0 ✓<br>
+b=(0,1,1): 2·0+(−1)·1+1·1=0 ✓<br>
+Параметрическое: r = (2,0,0)+s(1,2,0)+t(0,1,1)</div>
+</div></div>
+
+<!-- Q71 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('71')"><div class="q-num">71</div><div class="q-title-text">Прямая и плоскость через векторные уравнения</div><div class="tags"><span class="tag tag-formula">формула</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch71">›</span></div>
+<div class="q-body" id="bd71">
+<div class="formula"><div class="lbl lbl-formula">Векторное уравнение прямой</div>
+r = r₀ + t·d, t ∈ ℝ<br><br>
+Или в виде: (r−r₀) × d = 0 (вектор r−r₀ параллелен d)</div>
+
+<div class="formula"><div class="lbl lbl-formula">Векторное уравнение плоскости</div>
+n · (r − r₀) = 0<br><br>
+или: n · r = d (скалярная форма, d = n·r₀ — константа)</div>
+
+<div class="geom"><div class="lbl lbl-geom">Геометрический смысл</div>
+<b>Прямая:</b> все точки r получаются из r₀ сдвигом вдоль d на произвольное t.<br><br>
+<b>Плоскость:</b> вектор r−r₀ перпендикулярен нормали n — то есть лежит в плоскости.</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — пересечение прямой с плоскостью</div>
+Прямая: r = (1,0,0)+t(1,1,1)<br>
+Плоскость: x+2y+3z = 6<br><br>
+Подставляем: (1+t)+2(t)+3(t) = 6 → 1+6t = 6 → t = 5/6<br><br>
+Точка пересечения: r = (1+5/6, 5/6, 5/6) = <b>(11/6, 5/6, 5/6)</b><br><br>
+Проверка: 11/6+10/6+15/6 = 36/6 = 6 ✓</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — угол между прямой и плоскостью</div>
+Прямая: d=(1,1,0), плоскость: n=(1,0,1)<br>
+sin α = |d·n|/(|d|·|n|) = |1+0+0|/(√2·√2) = 1/2<br>
+α = 30°</div>
+</div></div>
+
+<!-- Q72 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('72')"><div class="q-num">72</div><div class="q-title-text">Взаимное расположение прямых и плоскостей</div><div class="tags"><span class="tag tag-thm">теорема</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch72">›</span></div>
+<div class="q-body" id="bd72">
+<h4>Две прямые в ℝ²</h4>
+<div class="def"><div class="lbl lbl-def">Критерий через общее уравнение</div>
+A₁x+B₁y+C₁=0 и A₂x+B₂y+C₂=0:<br>
+• <b>Пересекаются</b>: det([[A₁,B₁],[A₂,B₂]]) ≠ 0 (единственное решение)<br>
+• <b>Параллельны</b>: A₁/A₂=B₁/B₂≠C₁/C₂<br>
+• <b>Совпадают</b>: A₁/A₂=B₁/B₂=C₁/C₂</div>
+
+<h4>Прямая и плоскость в ℝ³</h4>
+<div class="def"><div class="lbl lbl-def">Критерий</div>
+Прямая r=r₀+td и плоскость n·r=c:<br>
+• <b>n·d ≠ 0</b>: пересекаются (t=(c−n·r₀)/(n·d))<br>
+• <b>n·d=0, n·r₀≠c</b>: параллельны (не лежит в плоскости)<br>
+• <b>n·d=0, n·r₀=c</b>: прямая лежит в плоскости</div>
+
+<h4>Две плоскости в ℝ³</h4>
+<div class="def"><div class="lbl lbl-def">Критерий через нормали</div>
+• Нормали параллельны → плоскости параллельны или совпадают<br>
+• Нормали непараллельны → пересекаются по прямой<br><br>
+Прямая пересечения имеет направляющий вектор d = n₁×n₂.</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — пересечение двух плоскостей</div>
+α: x+y+z=1 и β: x−y+z=3<br>
+Нормали: n₁=(1,1,1) и n₂=(1,−1,1) — не параллельны → пересекаются.<br><br>
+Направляющий вектор линии пересечения:<br>
+d = n₁×n₂ = (1·1−1·(−1), 1·1−1·1, 1·(−1)−1·1) = (2, 0, −2)<br><br>
+Точка на линии: возьмём z=0: x+y=1, x−y=3 → x=2, y=−1.<br>
+Прямая: r = (2,−1,0)+t(2,0,−2) = (2,−1,0)+t(1,0,−1)</div>
+</div></div>
+
+<!-- Q73 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('73')"><div class="q-num">73</div><div class="q-title-text">Расстояния и углы</div><div class="tags"><span class="tag tag-formula">формула</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch73">›</span></div>
+<div class="q-body" id="bd73">
+<div class="formula"><div class="lbl lbl-formula">Расстояние от точки (x₀,y₀) до прямой Ax+By+C=0</div>
+<span class="big">d = |Ax₀ + By₀ + C| / √(A²+B²)</span></div>
+
+<div class="formula"><div class="lbl lbl-formula">Расстояние от точки (x₀,y₀,z₀) до плоскости Ax+By+Cz+D=0</div>
+<span class="big">d = |Ax₀ + By₀ + Cz₀ + D| / √(A²+B²+C²)</span></div>
+
+<div class="formula"><div class="lbl lbl-formula">Угол между двумя прямыми (направляющие d₁ и d₂)</div>
+cos α = |⟨d₁,d₂⟩| / (|d₁|·|d₂|) &emsp; (берём острый угол)</div>
+
+<div class="formula"><div class="lbl lbl-formula">Угол между двумя плоскостями (нормали n₁ и n₂)</div>
+cos α = |⟨n₁,n₂⟩| / (|n₁|·|n₂|)</div>
+
+<div class="formula"><div class="lbl lbl-formula">Расстояние между двумя параллельными прямыми Ax+By+C₁=0 и Ax+By+C₂=0</div>
+d = |C₁−C₂| / √(A²+B²)</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример 1 — расстояние от точки до прямой</div>
+Точка P=(1,2), прямая 3x+4y−5=0<br>
+d = |3·1+4·2−5| / √(9+16) = |3+8−5| / 5 = 6/5 = <b>1,2</b></div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример 2 — угол между плоскостями</div>
+π₁: x+y+z=1 (нормаль n₁=(1,1,1)), π₂: x−z=0 (нормаль n₂=(1,0,−1))<br>
+cos α = |1·1+1·0+1·(−1)| / (√3·√2) = 0/√6 = 0<br>
+α = 90° — плоскости перпендикулярны!</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример 3 — расстояние от точки до плоскости</div>
+P=(1,2,3), плоскость 2x−y+2z=1<br>
+d = |2·1−2+2·3−1| / √(4+1+4) = |2−2+6−1| / 3 = 5/3</div>
+</div></div>
+
+<!-- Q74-75 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('7475')"><div class="q-num">74–75</div><div class="q-title-text">Прямая в пространстве. Взаимное расположение двух прямых в ℝ³</div><div class="tags"><span class="tag tag-formula">формула</span><span class="tag tag-def">определение</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch7475">›</span></div>
+<div class="q-body" id="bd7475">
+<div class="two-col">
+<div class="formula"><div class="lbl lbl-formula">Каноническое уравнение прямой в ℝ³</div>
+(x−x₀)/l = (y−y₀)/m = (z−z₀)/n<br><br>
+(x₀,y₀,z₀) — точка, (l,m,n) — направляющий вектор</div>
+<div class="formula"><div class="lbl lbl-formula">Параметрическое</div>
+x=x₀+tl<br>y=y₀+tm<br>z=z₀+tn</div>
+</div>
+
+<h4>Четыре случая взаимного расположения двух прямых в ℝ³</h4>
+<div class="two-col">
+<div class="def"><div class="lbl lbl-def">Совпадающие</div>
+d₁ ∥ d₂ и (r₂−r₁) ∥ d₁<br>Одна и та же прямая.</div>
+<div class="def"><div class="lbl lbl-def">Параллельные</div>
+d₁ ∥ d₂, но (r₂−r₁) ∦ d₁<br>Лежат в одной плоскости, не пересекаются.</div>
+</div>
+<div class="two-col">
+<div class="def"><div class="lbl lbl-def">Пересекающиеся</div>
+d₁ ∦ d₂ и (r₂−r₁, d₁, d₂) = 0<br>Смешанное произведение = 0, лежат в одной плоскости.</div>
+<div class="def"><div class="lbl lbl-def">Скрещивающиеся</div>
+d₁ ∦ d₂ и (r₂−r₁, d₁, d₂) ≠ 0<br>Не в одной плоскости. Только в ℝ³!</div>
+</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — определить расположение</div>
+ℓ₁: r=(0,0,0)+t(1,0,0) и ℓ₂: r=(0,1,1)+s(0,1,0)<br><br>
+d₁=(1,0,0), d₂=(0,1,0) — не параллельны.<br>
+c = r₂−r₁ = (0,1,1).<br>
+(c, d₁, d₂) = det([[0,1,1],[1,0,0],[0,1,0]])<br>
+= 0(0−0)−1(0−0)+1(1−0) = 1 ≠ 0<br>
+→ Прямые <b>скрещиваются</b>.</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — найти точку пересечения</div>
+ℓ₁: (1+t, t, 0) и ℓ₂: (s, 1, s−1)<br><br>
+Из y: t = 1, из z: 0 = s−1 → s=1.<br>
+Проверка x: 1+1=2=s=1 → не совпадают → скрещиваются.<br><br>
+Попробуем другой пример: ℓ₁: (t, t, 0) и ℓ₂: (1, s, s)<br>
+x: t=1, y: t=s, z: 0=s → s=0, t=0 ≠ 1 → тоже не пересекаются.<br><br>
+ℓ₁: (t, t, 2t) и ℓ₂: (1+s, 1, s)<br>
+z: 2t=s, y: t=1 → t=1, s=2. x: 1=1+2=3 — нет → скрещиваются.</div>
+</div></div>
+
+<!-- Q76 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('76')"><div class="q-num">76</div><div class="q-title-text">Расстояния с помощью векторной алгебры</div><div class="tags"><span class="tag tag-formula">формула</span><span class="tag tag-proof">доказательство</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch76">›</span></div>
+<div class="q-body" id="bd76">
+<div class="formula"><div class="lbl lbl-formula">Расстояние от точки P до прямой r=r₀+td</div>
+<span class="big">dist = |(P−r₀) × d| / |d|</span></div>
+
+<div class="proof"><div class="lbl lbl-proof">Объяснение формулы</div>
+Вектор PA = P−r₀. Проекция PA на d: proj = ⟨PA,d̂⟩·d̂.<br>
+Перпендикулярная составляющая: PA⊥ = PA − proj.<br>
+|PA⊥| = |PA×d̂| = |PA×d|/|d| (свойство векторного произведения). ∎</div>
+
+<div class="formula"><div class="lbl lbl-formula">Расстояние между двумя скрещивающимися прямыми r₁=a+td₁ и r₂=b+sd₂</div>
+<span class="big">dist = |(b−a) · (d₁×d₂)| / |d₁×d₂|</span><br><br>
+То есть: |смешанное произведение (b−a, d₁, d₂)| / |d₁×d₂|</div>
+
+<div class="proof"><div class="lbl lbl-proof">Объяснение формулы</div>
+Вектор d₁×d₂ перпендикулярен обеим прямым — это направление общего перпендикуляра.<br>
+Расстояние = проекция вектора (b−a) на этот перпендикуляр = |(b−a)·n̂|, где n̂=(d₁×d₂)/|d₁×d₂|. ∎</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример 1 — расстояние от точки до прямой</div>
+Прямая: r=(0,0,0)+t(1,0,0), точка P=(0,3,4)<br><br>
+PA = P−0 = (0,3,4), d=(1,0,0)<br>
+PA×d = det([[i,j,k],[0,3,4],[1,0,0]]) = (3·0−4·0, 4·1−0·0, 0·0−3·1) = (0,4,−3)<br>
+dist = |(0,4,−3)| / |(1,0,0)| = √(0+16+9) / 1 = <b>5</b></div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример 2 — расстояние между скрещивающимися прямыми</div>
+ℓ₁: r=(0,0,0)+t(1,0,0), ℓ₂: r=(0,1,1)+s(0,1,0)<br><br>
+d₁=(1,0,0), d₂=(0,1,0)<br>
+d₁×d₂ = (0·0−0·1, 0·0−1·0, 1·1−0·0) = (0,0,1)<br>
+b−a = (0,1,1)<br>
+(b−a)·(d₁×d₂) = 0+0+1 = 1<br>
+dist = |1| / |(0,0,1)| = <b>1</b></div>
+</div></div>
+
+</div><!-- end b57 -->
+
+<!-- ========== BLOCK 77-92 ========== -->
+<div id="b77" class="hidden">
+<div class="block-hero">
+  <div class="block-icon">⬭</div>
+  <div>
+    <h2>Вопросы 77–92: Кривые и поверхности 2-го порядка</h2>
+    <p>Эллипс, гипербола, парабола, оптические свойства, классификация, поверхности 2-го порядка, приведение к каноническому виду</p>
+  </div>
+</div>
+
+<!-- Q77 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('77')"><div class="q-num">77</div><div class="q-title-text">Подходы к изучению кривых 2-го порядка</div><div class="tags"><span class="tag tag-def">определение</span></div><span class="chevron" id="ch77">›</span></div>
+<div class="q-body" id="bd77">
+<p>Кривые 2-го порядка — линии, задаваемые уравнением 2-й степени. Их изучают тремя способами.</p>
+<div class="def"><div class="lbl lbl-def">1. Геометрический подход</div>
+Кривая задаётся как геометрическое место точек (ГМТ) с некоторым свойством.<br>
+Пример: эллипс = ГМТ, у которых сумма расстояний до двух фокусов постоянна.</div>
+<div class="def"><div class="lbl lbl-def">2. Аналитический подход</div>
+Кривая задаётся уравнением степени 2: Ax²+Bxy+Cy²+Dx+Ey+F=0.<br>
+Изучаем свойства по коэффициентам, инвариантам.</div>
+<div class="def"><div class="lbl lbl-def">3. Алгебраический подход</div>
+Приводим общее уравнение к каноническому виду заменой координат (поворот + перенос).<br>
+По каноническому уравнению сразу видно тип кривой.</div>
+<div class="geom"><div class="lbl lbl-geom">Связь подходов</div>
+Геометрическое определение → аналитическое уравнение → приведение к каноническому виду → тип кривой.<br>
+Все три подхода дают одинаковый результат и дополняют друг друга.</div>
+</div></div>
+
+<!-- Q78-80 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('7880')"><div class="q-num">78–80</div><div class="q-title-text">Эллипс: определение, каноническое уравнение, свойства, директориальное свойство</div><div class="tags"><span class="tag tag-def">определение</span><span class="tag tag-formula">формула</span><span class="tag tag-geom">геометрия</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch7880">›</span></div>
+<div class="q-body" id="bd7880">
+<div class="def"><div class="lbl lbl-def">Геометрическое определение</div>
+<b>Эллипс</b> — ГМТ P, у которых сумма расстояний до двух фиксированных точек F₁ и F₂ (фокусов) постоянна:<br><br>
+<span class="big">|PF₁| + |PF₂| = 2a, &emsp; где 2a > |F₁F₂|</span></div>
+
+<svg width="380" height="220" viewBox="0 0 380 220">
+  <ellipse cx="190" cy="110" rx="140" ry="80" fill="none" stroke="#1a6fc4" stroke-width="2.5"/>
+  <circle cx="120" cy="110" r="4" fill="#e07020"/>
+  <text x="112" y="130" font-size="12" fill="#e07020" font-weight="500">F₁</text>
+  <circle cx="260" cy="110" r="4" fill="#e07020"/>
+  <text x="252" y="130" font-size="12" fill="#e07020" font-weight="500">F₂</text>
+  <circle cx="250" cy="43" r="4" fill="#5c3db0"/>
+  <text x="254" y="40" font-size="12" fill="#5c3db0" font-weight="500">P</text>
+  <line x1="120" y1="110" x2="250" y2="43" stroke="#e07020" stroke-width="1.5"/>
+  <line x1="260" y1="110" x2="250" y2="43" stroke="#e07020" stroke-width="1.5"/>
+  <text x="170" y="72" font-size="11" fill="#e07020">r₁</text>
+  <text x="258" y="72" font-size="11" fill="#e07020">r₂</text>
+  <line x1="50" y1="110" x2="330" y2="110" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="190" y1="25" x2="190" y2="195" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="44" y="106" font-size="10" fill="#aaa">−a</text>
+  <text x="326" y="106" font-size="10" fill="#aaa">a</text>
+  <text x="194" y="24" font-size="10" fill="#aaa">b</text>
+  <line x1="120" y1="148" x2="260" y2="148" stroke="#888" stroke-width="1"/>
+  <text x="180" y="163" font-size="11" fill="#888">2c</text>
+</svg>
+
+<div class="formula"><div class="lbl lbl-formula">Каноническое уравнение эллипса</div>
+<span class="big">x²/a² + y²/b² = 1, &emsp; a > b > 0</span><br><br>
+Фокусы: F₁=(−c,0), F₂=(c,0), где <b>c²=a²−b²</b><br>
+<b>Эксцентриситет: e = c/a, &emsp; 0 &lt; e &lt; 1</b></div>
+
+<div class="def"><div class="lbl lbl-def">Основные характеристики</div>
+• <b>a</b> — большая полуось (по оси x)<br>
+• <b>b</b> — малая полуось (по оси y)<br>
+• <b>c = √(a²−b²)</b> — фокусное расстояние<br>
+• <b>e = c/a</b> — эксцентриситет (мера «сплюснутости»): e→0 — окружность, e→1 — «игла»</div>
+
+<div class="thm"><div class="lbl lbl-thm">Директориальное свойство</div>
+Директрисы: прямые x = ±a²/c = ±a/e<br><br>
+Для любой точки P эллипса: <b>r/d = e</b><br>
+где r — расстояние до ближайшего фокуса, d — расстояние до соответствующей директрисы.</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример</div>
+Эллипс x²/25 + y²/16 = 1. Здесь a=5, b=4.<br>
+c = √(25−16) = √9 = 3. Фокусы: (±3, 0).<br>
+e = 3/5 = 0,6. Директрисы: x = ±25/3 ≈ ±8,33.<br><br>
+Точка P=(0,4) (верхушка): r₁=r₂=√(9+16)=5. Сумма: 5+5=10=2a ✓</div>
+</div></div>
+
+<!-- Q81-83 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('8183')"><div class="q-num">81–83</div><div class="q-title-text">Гипербола: определение, уравнение, асимптоты, директрисы</div><div class="tags"><span class="tag tag-def">определение</span><span class="tag tag-formula">формула</span><span class="tag tag-geom">геометрия</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch8183">›</span></div>
+<div class="q-body" id="bd8183">
+<div class="def"><div class="lbl lbl-def">Геометрическое определение</div>
+<b>Гипербола</b> — ГМТ P, для которых <b>модуль разности</b> расстояний до двух фокусов постоянен:<br><br>
+<span class="big">| |PF₁| − |PF₂| | = 2a</span></div>
+
+<svg width="380" height="210" viewBox="0 0 380 210">
+  <line x1="190" y1="15" x2="190" y2="195" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="20" y1="105" x2="360" y2="105" stroke="#ccc" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="50" y1="185" x2="330" y2="25" stroke="#ddd" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="50" y1="25" x2="330" y2="185" stroke="#ddd" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="332" y="23" font-size="10" fill="#bbb">асимптоты</text>
+  <path d="M 250 15 Q 220 105 250 195" fill="none" stroke="#1a6fc4" stroke-width="2.5"/>
+  <path d="M 130 15 Q 160 105 130 195" fill="none" stroke="#1a6fc4" stroke-width="2.5"/>
+  <circle cx="75" cy="105" r="4" fill="#e07020"/>
+  <text x="66" y="123" font-size="12" fill="#e07020">F₁</text>
+  <circle cx="305" cy="105" r="4" fill="#e07020"/>
+  <text x="296" y="123" font-size="12" fill="#e07020">F₂</text>
+  <circle cx="250" cy="105" r="3" fill="#2a7a3b"/>
+  <text x="253" y="101" font-size="10" fill="#2a7a3b">a</text>
+  <circle cx="130" cy="105" r="3" fill="#2a7a3b"/>
+  <text x="116" y="101" font-size="10" fill="#2a7a3b">−a</text>
+</svg>
+
+<div class="formula"><div class="lbl lbl-formula">Каноническое уравнение гиперболы</div>
+<span class="big">x²/a² − y²/b² = 1</span><br><br>
+Фокусы: F₁=(−c,0), F₂=(c,0), где <b>c²=a²+b²</b> (плюс, а не минус!)<br>
+<b>Эксцентриситет: e = c/a &gt; 1</b></div>
+
+<div class="def"><div class="lbl lbl-def">Асимптоты гиперболы</div>
+Прямые, к которым ветви гиперболы приближаются, но никогда не касаются:<br><br>
+<span class="big">y = ±(b/a)·x</span></div>
+
+<div class="thm"><div class="lbl lbl-thm">Директориальное свойство</div>
+Директрисы: x = ±a²/c = ±a/e<br>
+Для любой точки P: r/d = e &gt; 1</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример</div>
+Гипербола x²/9 − y²/16 = 1. a=3, b=4.<br>
+c = √(9+16) = 5. Фокусы: (±5,0).<br>
+e = 5/3 ≈ 1,67. Асимптоты: y = ±(4/3)x.<br><br>
+Точка P=(5,16/3) на гиперболе: 25/9−256/9 = −231/9 ≠ 1. Нет.<br>
+Правильно: P=(3,0) (вершина): 9/9−0 = 1 ✓</div>
+
+<div class="ex"><div class="lbl lbl-ex">Равносторонняя гипербола (a=b)</div>
+x²−y² = a². Асимптоты y=±x (под углом 45°).<br>
+В повёрнутой на 45° системе: xy = a²/2 = const.<br>
+Гипербола xy=1 — классический пример равносторонней гиперболы.</div>
+</div></div>
+
+<!-- Q84-85 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('8485')"><div class="q-num">84–85</div><div class="q-title-text">Парабола: определение, уравнение, параметр, директриса</div><div class="tags"><span class="tag tag-def">определение</span><span class="tag tag-formula">формула</span><span class="tag tag-geom">геометрия</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch8485">›</span></div>
+<div class="q-body" id="bd8485">
+<div class="def"><div class="lbl lbl-def">Геометрическое определение</div>
+<b>Парабола</b> — ГМТ P, равноудалённых от фиксированной точки (фокуса F) и фиксированной прямой (директрисы ℓ):<br><br>
+<span class="big">|PF| = dist(P, ℓ)</span><br><br>
+Эксцентриситет: <b>e = 1</b> (всегда!)</div>
+
+<svg width="380" height="195" viewBox="0 0 380 195">
+  <line x1="85" y1="10" x2="85" y2="185" stroke="#e07020" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="55" y="100" font-size="11" fill="#e07020">директриса</text>
+  <path d="M 85 97 Q 220 55 360 15" fill="none" stroke="#1a6fc4" stroke-width="2.5"/>
+  <path d="M 85 97 Q 220 139 360 179" fill="none" stroke="#1a6fc4" stroke-width="2.5"/>
+  <circle cx="195" cy="97" r="5" fill="#2a7a3b"/>
+  <text x="200" y="94" font-size="12" fill="#2a7a3b" font-weight="500">F</text>
+  <circle cx="140" cy="97" r="4" fill="#5c3db0"/>
+  <text x="118" y="93" font-size="11" fill="#5c3db0">вершина</text>
+  <line x1="85" y1="78" x2="195" y2="78" stroke="#888" stroke-width="1"/>
+  <text x="130" y="70" font-size="11" fill="#888">p</text>
+  <circle cx="296" cy="52" r="4" fill="#5c3db0"/>
+  <text x="300" y="49" font-size="11" fill="#5c3db0">P</text>
+  <line x1="296" y1="52" x2="195" y2="97" stroke="#2a7a3b" stroke-width="1.5"/>
+  <line x1="296" y1="52" x2="85" y2="52" stroke="#e07020" stroke-width="1.5"/>
+  <text x="228" y="82" font-size="10" fill="#2a7a3b">r</text>
+  <text x="180" y="47" font-size="10" fill="#e07020">d</text>
+</svg>
+
+<div class="formula"><div class="lbl lbl-formula">Каноническое уравнение параболы</div>
+<span class="big">y² = 2px</span><br><br>
+Фокус: F = (p/2, 0)<br>
+Директриса: x = −p/2<br>
+<b>p</b> — фокальный параметр (расстояние от директрисы до фокуса)</div>
+
+<div class="def"><div class="lbl lbl-def">Варианты расположения параболы</div>
+• y² = 2px (p&gt;0) — ветви вправо<br>
+• y² = −2px (p&gt;0) — ветви влево<br>
+• x² = 2py (p&gt;0) — ветви вверх<br>
+• x² = −2py (p&gt;0) — ветви вниз</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример</div>
+Парабола y²=8x. Здесь 2p=8 → p=4.<br>
+Фокус: F=(2,0). Директриса: x=−2.<br><br>
+Точка P=(2,4): y²=16, 8x=16 ✓<br>
+|PF|=√((2−2)²+(4−0)²)=4<br>
+dist(P,x=−2)=2−(−2)=4 ✓ (равноудалена)</div>
+</div></div>
+
+<!-- Q86 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('86')"><div class="q-num">86</div><div class="q-title-text">Оптические свойства кривых 2-го порядка</div><div class="tags"><span class="tag tag-geom">геометрия</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch86">›</span></div>
+<div class="q-body" id="bd86">
+<div class="geom"><div class="lbl lbl-geom">Парабола — параболическое зеркало</div>
+Лучи, идущие параллельно оси параболы, после отражения от неё сходятся в фокусе.<br>
+И наоборот: источник в фокусе → параллельный пучок.<br><br>
+<b>Применения:</b> прожекторы, автомобильные фары, параболические антенны, телескопы-рефлекторы.</div>
+
+<svg width="360" height="155" viewBox="0 0 360 155">
+  <path d="M 80 77 Q 190 30 310 10" fill="none" stroke="#1a6fc4" stroke-width="2"/>
+  <path d="M 80 77 Q 190 124 310 144" fill="none" stroke="#1a6fc4" stroke-width="2"/>
+  <circle cx="163" cy="77" r="5" fill="#e07020"/>
+  <text x="168" y="75" font-size="11" fill="#e07020">F</text>
+  <line x1="310" y1="38" x2="248" y2="38" stroke="#5c3db0" stroke-width="1.5"/>
+  <polygon points="248,38 256,34 256,42" fill="#5c3db0"/>
+  <line x1="310" y1="77" x2="200" y2="77" stroke="#5c3db0" stroke-width="1.5"/>
+  <polygon points="200,77 208,73 208,81" fill="#5c3db0"/>
+  <line x1="310" y1="116" x2="248" y2="116" stroke="#5c3db0" stroke-width="1.5"/>
+  <polygon points="248,116 256,112 256,120" fill="#5c3db0"/>
+  <line x1="248" y1="38" x2="163" y2="77" stroke="#2a7a3b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="200" y1="77" x2="163" y2="77" stroke="#2a7a3b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="248" y1="116" x2="163" y2="77" stroke="#2a7a3b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="315" y="155" font-size="10" fill="#5c3db0">→ F</text>
+</svg>
+
+<div class="geom"><div class="lbl lbl-geom">Эллипс — фокальное отражение</div>
+Луч, выпущенный из одного фокуса F₁, после отражения от эллипса проходит через второй фокус F₂.<br><br>
+<b>Применения:</b> литотрипсия (дробление почечных камней ультразвуком — источник в F₁, камень в F₂), акустические залы-«шептальни», медицинское оборудование.</div>
+
+<div class="geom"><div class="lbl lbl-geom">Гипербола — гиперболическое отражение</div>
+Луч, направленный к одному фокусу F₁, после отражения от гиперболы распространяется как будто из второго фокуса F₂.<br><br>
+<b>Применения:</b> телескопы Кассегрена (гиперболическое вторичное зеркало перенаправляет свет в главный фокус).</div>
+
+<div class="proof"><div class="lbl lbl-proof">Почему это работает — закон отражения</div>
+Луч отражается так, что угол падения = углу отражения (относительно нормали к кривой).<br>
+Для эллипса: нормаль в точке P является биссектрисой угла F₁PF₂ — это следует из определения эллипса и теоремы о биссектрисе.<br>
+Поэтому угол прихода от F₁ = угол ухода к F₂. ∎</div>
+</div></div>
+
+<!-- Q87 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('87')"><div class="q-num">87</div><div class="q-title-text">Общее уравнение кривой 2-го порядка и его инварианты</div><div class="tags"><span class="tag tag-def">определение</span><span class="tag tag-thm">теорема</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch87">›</span></div>
+<div class="q-body" id="bd87">
+<div class="def"><div class="lbl lbl-def">Общее уравнение кривой 2-го порядка</div>
+<span class="big">Ax² + 2Bxy + Cy² + 2Dx + 2Ey + F = 0</span><br><br>
+В матричной форме: x̃ᵀÃx̃ = 0, где x̃=(x,y,1)ᵀ и<br>
+Ã = <table class="mat" style="display:inline-table;vertical-align:middle;margin:0 4px"><tr><td>A</td><td>B</td><td>D</td></tr><tr><td>B</td><td>C</td><td>E</td></tr><tr><td>D</td><td>E</td><td>F</td></tr></table></div>
+
+<div class="def"><div class="lbl lbl-def">Инварианты (не меняются при поворотах и сдвигах)</div>
+<b>I₁ = A+C</b> — след матрицы квадратичной части A₀=[[A,B],[B,C]]<br>
+<b>I₂ = AC−B²</b> = det(A₀) — определитель матрицы квадратичной части<br>
+<b>I₃ = det(Ã)</b> — определитель расширенной матрицы 3×3</div>
+
+<div class="thm"><div class="lbl lbl-thm">Теорема об инвариантах</div>
+При любом движении плоскости (поворот + перенос) инварианты I₁, I₂, I₃ не изменяются.<br>
+По значениям инвариантов однозначно определяется тип кривой (см. вопрос 88).</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример — вычисление инвариантов</div>
+x² + xy + y² − 1 = 0 (здесь 2B=1 → B=1/2)<br>
+A=1, B=1/2, C=1, D=0, E=0, F=−1<br><br>
+I₁ = 1+1 = 2<br>
+I₂ = 1·1−(1/2)² = 1−1/4 = 3/4 &gt; 0<br>
+I₃ = det([[1,1/2,0],[1/2,1,0],[0,0,−1]]) = −1·(1−1/4) = −3/4</div>
+</div></div>
+
+<!-- Q88 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('88')"><div class="q-num">88</div><div class="q-title-text">Классификация кривых 2-го порядка</div><div class="tags"><span class="tag tag-thm">теорема</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch88">›</span></div>
+<div class="q-body" id="bd88">
+<div class="thm"><div class="lbl lbl-thm">Классификация по инвариантам</div>
+<b>I₂ &gt; 0:</b><br>
+&emsp;• I₃ ≠ 0 и I₁·I₃ &lt; 0: <b>эллипс</b> (вещественный)<br>
+&emsp;• I₃ ≠ 0 и I₁·I₃ &gt; 0: мнимый эллипс (нет вещественных точек)<br>
+&emsp;• I₃ = 0: точка (пара мнимых пересекающихся прямых)<br><br>
+<b>I₂ &lt; 0:</b><br>
+&emsp;• I₃ ≠ 0: <b>гипербола</b><br>
+&emsp;• I₃ = 0: пара пересекающихся прямых<br><br>
+<b>I₂ = 0:</b><br>
+&emsp;• I₃ ≠ 0: <b>парабола</b><br>
+&emsp;• I₃ = 0: пара параллельных/совпадающих прямых или мнимых прямых</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример из вопроса 87</div>
+x²+xy+y²−1=0: I₂=3/4&gt;0, I₃=−3/4≠0, I₁·I₃=2·(−3/4)=−3/2&lt;0<br>
+→ <b>Эллипс</b> ✓</div>
+
+<div class="ex"><div class="lbl lbl-ex">Алгоритм приведения к каноническому виду</div>
+<ul class="steps">
+<li>Составить матрицу A₀=[[A,B],[B,C]] квадратичной части</li>
+<li>Найти собственные значения λ₁,λ₂ матрицы A₀ (из det(A₀−λE)=0)</li>
+<li>Повернуть систему координат: в новых осях член xy исчезнет, останется λ₁x'²+λ₂y'²+...</li>
+<li>Сдвинуть начало координат, чтобы убрать линейные члены (дополнение до полного квадрата)</li>
+<li>Привести к стандартному виду x²/a²±y²/b²=1 или y²=2px</li>
+</ul></div>
+
+<div class="ex"><div class="lbl lbl-ex">Числовой пример — привести к каноническому виду</div>
+5x²−4xy+8y²=36<br><br>
+A=5, B=−2, C=8. A₀=[[5,−2],[−2,8]]<br>
+Собственные значения: det([[5−λ,−2],[−2,8−λ]])=0<br>
+(5−λ)(8−λ)−4=0 → λ²−13λ+36=0 → λ=4 или λ=9<br><br>
+После поворота: 4x'²+9y'²=36 → <b>x'²/9 + y'²/4 = 1</b> (эллипс, a=3, b=2)</div>
+</div></div>
+
+<!-- Q89-90 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('8990')"><div class="q-num">89–90</div><div class="q-title-text">Поверхности 2-го порядка. Классификация</div><div class="tags"><span class="tag tag-def">определение</span><span class="tag tag-geom">геометрия</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch8990">›</span></div>
+<div class="q-body" id="bd8990">
+<div class="def"><div class="lbl lbl-def">Общее уравнение поверхности 2-го порядка</div>
+Ax²+By²+Cz²+2Dxy+2Exz+2Fyz+2Gx+2Hy+2Iz+J=0<br><br>
+После приведения к каноническому виду (поворот + перенос) получаем одну из стандартных поверхностей.</div>
+
+<h4>Центральные поверхности (с центром симметрии)</h4>
+<div class="three-col">
+<div class="def"><div class="lbl lbl-def">Эллипсоид</div>
+x²/a²+y²/b²+z²/c²=1<br><br>
+Замкнутая поверхность. При a=b=c — <b>сфера</b>.</div>
+<div class="def"><div class="lbl lbl-def">Однополостный гиперболоид</div>
+x²/a²+y²/b²−z²/c²=1<br><br>
+Связная поверхность. Содержит прямые!</div>
+<div class="def"><div class="lbl lbl-def">Двуполостный гиперболоид</div>
+x²/a²+y²/b²−z²/c²=−1<br><br>
+Две отдельные «чаши».</div>
+</div>
+<div class="two-col">
+<div class="def"><div class="lbl lbl-def">Конус 2-го порядка</div>
+x²/a²+y²/b²−z²/c²=0<br><br>
+Граница между однополостным и двуполостным.</div>
+<div class="def"><div class="lbl lbl-def">Эллипсоид вращения</div>
+x²/a²+y²/a²+z²/c²=1 (a=b)<br><br>
+Получается вращением эллипса вокруг оси.</div>
+</div>
+
+<h4>Нецентральные поверхности (параболоиды и цилиндры)</h4>
+<div class="three-col">
+<div class="def"><div class="lbl lbl-def">Эллиптический параболоид</div>
+x²/a²+y²/b²=z<br><br>
+«Тарелка», открытая вверх.</div>
+<div class="def"><div class="lbl lbl-def">Гиперболический параболоид</div>
+x²/a²−y²/b²=z<br><br>
+«Седло». Содержит прямые!</div>
+<div class="def"><div class="lbl lbl-def">Цилиндры</div>
+Эллиптический: x²/a²+y²/b²=1<br>
+Гиперболический: x²/a²−y²/b²=1<br>
+Параболический: y²=2px</div>
+</div>
+
+<div class="ex"><div class="lbl lbl-ex">Как различать на практике</div>
+По каноническому виду смотрим на знаки при квадратах:<br>
+• Все «+» и = 1: эллипсоид<br>
+• Два «+», один «−» и = 1: однополостный гиперболоид<br>
+• Один «+», два «−» и = 1: двуполостный гиперболоид<br>
+• Два «+», один линейный: параболоид<br>
+• Один «+» и один «−», линейный: гиперболический параболоид («седло»)</div>
+</div></div>
+
+<!-- Q91 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('91')"><div class="q-num">91</div><div class="q-title-text">Теорема о прямолинейных образующих</div><div class="tags"><span class="tag tag-thm">теорема</span><span class="tag tag-geom">геометрия</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch91">›</span></div>
+<div class="q-body" id="bd91">
+<div class="thm"><div class="lbl lbl-thm">Теорема</div>
+Следующие поверхности являются <b>линейчатыми</b> (содержат целые прямые):<br><br>
+1. <b>Однополостный гиперболоид</b> x²/a²+y²/b²−z²/c²=1<br>
+2. <b>Гиперболический параболоид</b> («седло») x²/a²−y²/b²=z<br><br>
+Через каждую точку этих поверхностей проходят ровно <b>два семейства прямых</b> (образующих), целиком лежащих на поверхности.</div>
+
+<div class="ex"><div class="lbl lbl-ex">Параметрическое задание образующих для x²+y²−z²=1</div>
+<b>Семейство I:</b> при фиксированном θ:<br>
+(x,y,z)(t) = (cosθ − t·sinθ, sinθ + t·cosθ, t)<br><br>
+<b>Семейство II:</b> при фиксированном θ:<br>
+(x,y,z)(t) = (cosθ + t·sinθ, sinθ − t·cosθ, t)<br><br>
+При любом θ и любом t — точка лежит на гиперболоиде.<br>
+При фиксированном θ и меняющемся t — это прямая линия.</div>
+
+<div class="geom"><div class="lbl lbl-geom">Практическое значение</div>
+Однополостный гиперболоид можно построить из прямых прутьев — поэтому такая форма используется в:<br>
+• Башнях ЛЭП (опоры высоковольтных линий) — прочность при минимуме материала<br>
+• Охлаждающих башнях электростанций и АЭС<br>
+• Башне Шухова в Москве (1920)<br>
+• Современных архитектурных конструкциях</div>
+
+<div class="proof"><div class="lbl lbl-proof">Идея — почему гиперболический параболоид линейчатый</div>
+x²/a²−y²/b²=z можно переписать как:<br>
+(x/a−y/b)(x/a+y/b) = z<br><br>
+При фиксированном λ: {x/a−y/b=λ, z/λ=x/a+y/b} — система двух уравнений первой степени → прямая.<br>
+При фиксированном μ: {x/a+y/b=μ, z/μ=x/a−y/b} — другое семейство прямых. ∎</div>
+</div></div>
+
+<!-- Q92 -->
+<div class="q-card">
+<div class="q-head" onclick="tog('92')"><div class="q-num">92</div><div class="q-title-text">Приведение уравнения поверхности к осям симметрии</div><div class="tags"><span class="tag tag-thm">теорема</span><span class="tag tag-ex">пример</span></div><span class="chevron" id="ch92">›</span></div>
+<div class="q-body" id="bd92">
+<p>Задача: привести общее уравнение поверхности 2-го порядка к каноническому виду.</p>
+
+<div class="thm"><div class="lbl lbl-thm">Метод ортогонального преобразования</div>
+Общее уравнение в матричном виде: xᵀAx + 2bᵀx + c = 0<br><br>
+<b>Шаг 1 — диагонализировать квадратичную часть:</b><br>
+Найти собственные значения λ₁,...,λₙ матрицы A и ортонормированный базис из собственных векторов.<br>
+Ортогональная замена x=Qy приводит квадратичную часть к виду λ₁y₁²+...+λₙyₙ².<br><br>
+<b>Шаг 2 — убрать линейные члены:</b><br>
+Сдвинуть начало y=y'+y₀, чтобы исчезли линейные члены (дополнение до полного квадрата).<br><br>
+<b>Шаг 3 — читать канонический вид</b></div>
+
+<ul class="steps">
+<li>Составить симметрическую матрицу A квадратичной части</li>
+<li>Найти собственные значения: det(A−λE)=0</li>
+<li>Найти ортонормированные собственные векторы, составить матрицу Q (столбцы — собственные векторы)</li>
+<li>Замена x=Qy → квадратичная форма становится Σλᵢyᵢ²</li>
+<li>Дополнение до полного квадрата: убираем линейные члены сдвигом</li>
+<li>Определить тип поверхности по каноническому уравнению</li>
+</ul>
+
+<div class="ex"><div class="lbl lbl-ex">Развёрнутый пример</div>
+2x²+2y²+2z²+2xy=3<br><br>
+Матрица квадратичной части:<br>
+A = <table class="mat" style="display:inline-table;vertical-align:middle;margin:0 4px"><tr><td>2</td><td>1</td><td class="z">0</td></tr><tr><td>1</td><td>2</td><td class="z">0</td></tr><tr><td class="z">0</td><td class="z">0</td><td>2</td></tr></table><br><br>
+<b>Шаг 1: собственные значения.</b><br>
+det(A−λE) = (2−λ)[(2−λ)²−1] = (2−λ)(1−λ)(3−λ) = 0<br>
+λ₁=1, λ₂=2, λ₃=3<br><br>
+<b>Шаг 2: собственные векторы.</b><br>
+λ₁=1: (A−E)v=0 → v₁=(1,−1,0)/√2<br>
+λ₂=2: v₂=(0,0,1)<br>
+λ₃=3: v₃=(1,1,0)/√2<br><br>
+<b>Шаг 3: замена x=Qy.</b><br>
+После замены: y₁²+2y₂²+3y₃²=3<br>
+Нет линейных членов → сдвиг не нужен!<br><br>
+<b>Канонический вид:</b><br>
+y₁²/3 + y₂²/(3/2) + y₃²/1 = 1<br><br>
+→ <b>Эллипсоид</b> с полуосями a=√3, b=√(3/2), c=1</div>
+
+<div class="ex"><div class="lbl lbl-ex">Пример с линейными членами</div>
+x²+y²+z²+2x−4z=0<br><br>
+Квадратичная часть: A=E (уже диагональна, λ=1 тройная).<br>
+Нет перекрёстных членов → поворот не нужен.<br><br>
+Дополнение до полного квадрата:<br>
+(x+1)²−1 + y² + (z−2)²−4 = 0<br>
+(x+1)² + y² + (z−2)² = 5<br><br>
+→ <b>Сфера</b> с центром (−1,0,2) и радиусом √5</div>
+</div></div>
+
+</div><!-- end b77 -->
+</div><!-- container -->
+
+<script>
+function tog(id){
+  const b=document.getElementById('bd'+id);
+  const c=document.getElementById('ch'+id);
+  const open=b.classList.toggle('open');
+  c.classList.toggle('open',open);
+}
+function show(id){
+  document.getElementById('b57').classList.toggle('hidden', id!=='b57');
+  document.getElementById('b77').classList.toggle('hidden', id!=='b77');
+  document.querySelectorAll('.tab-btn').forEach((btn,i)=>{
+    btn.classList.toggle('active',(i===0&&id==='b57')||(i===1&&id==='b77'));
+  });
+}
+</script>
+</body>
+</html>
